@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 
-from ffmpeg_utils import get_ffmpeg_location
+from pulse_deck.ffmpeg_utils import get_ffmpeg_location
 
 logger = logging.getLogger("MixLearner")
 

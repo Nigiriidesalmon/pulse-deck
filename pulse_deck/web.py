@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 import glob
 import json
@@ -12,8 +13,8 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, StreamingResponse
 import uvicorn
 
-from ffmpeg_utils import get_ffmpeg_exe
-from mix_engine import (
+from .ffmpeg_utils import get_ffmpeg_exe
+from .mix_engine import (
     DEFAULT_RENDER_WINDOW,
     HARD_MAX_RENDER_TRACKS,
     build_ffmpeg_command,
@@ -21,7 +22,7 @@ from mix_engine import (
     build_mix_program,
     write_filter_script,
 )
-from shared_stream import SharedFFmpegBroadcaster, StreamLaunch
+from .shared_stream import SharedFFmpegBroadcaster, StreamLaunch
 
 app = FastAPI(title="Pulse Deck", version="0.1.0")
 
@@ -2203,8 +2204,18 @@ def _server_port() -> int:
     return port if 1 <= port <= 65535 else 8080
 
 
+def main() -> None:
+    default_host = os.environ.get("DJ_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    parser = argparse.ArgumentParser(description="Run the local Pulse Deck web player.")
+    parser.add_argument("--host", default=default_host, help="Listen address")
+    parser.add_argument("--port", type=int, default=_server_port(), help="Listen port")
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("--port must be between 1 and 65535")
+
+    print(f"Pulse Deck -> http://{args.host}:{args.port}")
+    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
+
+
 if __name__ == "__main__":
-    host = os.environ.get("DJ_HOST", "127.0.0.1").strip() or "127.0.0.1"
-    port = _server_port()
-    print(f"Pulse Deck -> http://{host}:{port}")
-    uvicorn.run(app, host=host, port=port, log_level="warning")
+    main()

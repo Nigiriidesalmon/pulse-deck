@@ -1,8 +1,0 @@
--r requirements.txt
-
-# Optional local-library analysis and Spotify metadata helper
-librosa>=0.10.1
-soundfile>=0.12.1
-scipy>=1.11.0
-numpy>=1.24.0
-requests>=2.31.0
