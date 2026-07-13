@@ -13,8 +13,8 @@ into a large research stack.
 4. Run the lightweight suite:
 
 ```powershell
-python -m unittest -q test_mix_engine.py test_shared_stream.py test_web_stream.py
-python -m compileall -q web_stream.py mix_engine.py shared_stream.py
+python -m unittest discover -s tests -q
+python -m compileall -q pulse_deck tests
 ```
 
 Describe what changed, how it was tested and whether it affects CPU or memory

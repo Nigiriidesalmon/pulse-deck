@@ -5,9 +5,9 @@ Windows path uses local audio files and a bounded FFmpeg process instead.
 
 ## Process model
 
-- `web_stream.py` serves the panel and the MP3 endpoint.
-- `mix_engine.py` plans a small two- or three-track FFmpeg graph.
-- `shared_stream.py` broadcasts one FFmpeg process to every connected tab.
+- `pulse_deck.web` serves the panel and the MP3 endpoint.
+- `pulse_deck.mix_engine` plans a small two- or three-track FFmpeg graph.
+- `pulse_deck.shared_stream` broadcasts one FFmpeg process to every connected tab.
 - A disconnected browser stops the child process after a short grace period.
 - FFmpeg uses two worker threads and below-normal priority on Windows.
 - The hard input limit is three tracks, even if an environment variable requests
@@ -17,12 +17,12 @@ The default is intentionally two tracks:
 
 ```powershell
 $env:DJ_MIX_WINDOW="2"
-python web_stream.py
+python -m pulse_deck
 ```
 
 ## FFmpeg discovery
 
-`ffmpeg_utils.py` first looks for `ffmpeg` on `PATH`. If none is found, it asks
+`pulse_deck.ffmpeg_utils` first looks for `ffmpeg` on `PATH`. If none is found, it asks
 `imageio-ffmpeg` for its bundled executable. Tempo matching uses FFmpeg's common
 `atempo` filter rather than an optional external Rubber Band build.
 
@@ -31,8 +31,8 @@ python web_stream.py
 Analysis is optional and should be run while streaming is stopped:
 
 ```powershell
-python -m pip install -r requirements-analysis.txt
-python scan_library.py --music downloads --db dj_features.db
+python -m pip install -e ".[analysis]"
+python -m pulse_deck.scan_library --music downloads --db dj_features.db
 ```
 
 The resulting database supplies BPM, beat positions, energy and Camelot key.
@@ -46,7 +46,7 @@ Use a different port:
 
 ```powershell
 $env:DJ_PORT="8090"
-python web_stream.py
+python -m pulse_deck
 ```
 
 Or identify the process that owns the default port:

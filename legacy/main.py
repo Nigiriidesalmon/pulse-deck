@@ -9,12 +9,12 @@ import uvicorn
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from mood_engine import ArcPlanner
-from track_selector import TrackSelector
-from audio_client import AudioClient
+from .audio_client import AudioClient
+from .mood_engine import ArcPlanner
+from .track_selector import TrackSelector
 
 try:
-    from mix_learner import MixTechniqueLibrary
+    from .mix_learner import MixTechniqueLibrary
 except Exception:
     MixTechniqueLibrary = None
 

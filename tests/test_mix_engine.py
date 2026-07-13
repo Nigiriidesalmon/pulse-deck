@@ -1,6 +1,6 @@
 import unittest
 
-from mix_engine import (
+from pulse_deck.mix_engine import (
     HARD_MAX_RENDER_TRACKS,
     MixProgram,
     TrackPlan,

@@ -15,7 +15,7 @@ import glob
 import time
 import argparse
 import logging
-from audio_client import AudioClient
+from .audio_client import AudioClient
 
 logging.basicConfig(
     level=logging.INFO,

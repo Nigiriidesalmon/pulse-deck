@@ -1,9 +1,10 @@
 import os
 import argparse
 import logging
-from ingestion import ingest_from_list
-from feature_extractor import batch_process
-from mood_engine import generate_set_plan
+from pulse_deck.feature_extractor import batch_process
+
+from .ingestion import ingest_from_list
+from .mood_engine import generate_set_plan
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - Bootstrap - %(levelname)s - %(message)s')
 logger = logging.getLogger()

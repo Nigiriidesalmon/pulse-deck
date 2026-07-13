@@ -9,7 +9,7 @@ from typing import Optional, Dict, Any
 
 import yt_dlp
 
-from ffmpeg_utils import get_ffmpeg_location
+from pulse_deck.ffmpeg_utils import get_ffmpeg_location
 
 logging.basicConfig(
     level=logging.INFO,

@@ -2,7 +2,7 @@ import asyncio
 import sys
 import unittest
 
-from shared_stream import SharedFFmpegBroadcaster, StreamLaunch
+from pulse_deck.shared_stream import SharedFFmpegBroadcaster, StreamLaunch
 
 
 class SharedStreamTests(unittest.IsolatedAsyncioTestCase):

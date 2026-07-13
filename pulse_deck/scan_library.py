@@ -11,7 +11,7 @@ from typing import Dict, Iterable, List, Tuple
 
 import librosa
 
-from feature_extractor import extract_features
+from .feature_extractor import extract_features
 
 
 logger = logging.getLogger("LibraryScanner")

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulse-deck"
+version = "0.2.0"
+description = "Local browser-based automatic music mixer with bounded FFmpeg transitions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "Pau"}]
+dependencies = [
+    "fastapi>=0.109.2",
+    "imageio-ffmpeg>=0.5.1",
+    "mutagen>=1.47.0",
+    "uvicorn>=0.27.1",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "librosa>=0.10.1",
+    "numpy>=1.24.0",
+    "requests>=2.31.0",
+    "scipy>=1.11.0",
+    "soundfile>=0.12.1",
+]
+
+[project.scripts]
+pulse-deck = "pulse_deck.web:main"
+pulse-deck-scan = "pulse_deck.scan_library:main"
+pulse-deck-spotify = "pulse_deck.spotify_playlist_importer:main"
+
+[tool.setuptools.packages.find]
+include = ["pulse_deck*"]
