@@ -1,0 +1,33 @@
+{
+    "generated_ts": "2026-05-10T00:00:00",
+    "sources": [],
+    "techniques": [
+        {
+            "name": "smooth_blend",
+            "fade_beats": 32.0,
+            "loop_beats": 0.0,
+            "loop_start_sec": 0.0,
+            "energy_bias": 0.0,
+            "bpm_tolerance": 8.0,
+            "confidence": 0.55
+        },
+        {
+            "name": "short_cut",
+            "fade_beats": 8.0,
+            "loop_beats": 0.0,
+            "loop_start_sec": 0.0,
+            "energy_bias": 0.25,
+            "bpm_tolerance": 14.0,
+            "confidence": 0.45
+        },
+        {
+            "name": "intro_loop_blend",
+            "fade_beats": 16.0,
+            "loop_beats": 4.0,
+            "loop_start_sec": 0.0,
+            "energy_bias": 0.1,
+            "bpm_tolerance": 10.0,
+            "confidence": 0.5
+        }
+    ]
+}

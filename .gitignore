@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Personal music and generated analysis
+downloads/
+dj_features.db
+dj_features.db-*
+*.sqlite
+*.sqlite3
+urls.txt
+spotify_playlist_manifest.json
+spotify_playlist_manifest.csv
+*.ffgraph
+
+# Avoid accidentally publishing audio outside downloads/
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.ogg
+
+# Logs, coverage and local tools
+*.log
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
